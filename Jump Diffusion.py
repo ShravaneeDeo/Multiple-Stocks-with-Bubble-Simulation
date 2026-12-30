@@ -29,9 +29,11 @@ for day in range(1, num_days + 1):
         z = random.gauss(0, 1)
         last_price = all_prices[stock][-1]
 
-        new_price = last_price * math.exp(drift + volatility * z)
+        new_price = last_price * math.exp(
+            drift + volatility * z
+        )
 
-        # Start a bubble
+        # Bubble start
         if not in_bubble[stock]:
             if random.random() < bubble_prob:
                 in_bubble[stock] = True
@@ -50,22 +52,6 @@ for day in range(1, num_days + 1):
             new_price *= (1 + jump_size * jump_direction)
 
         all_prices[stock].append(new_price)
-
-#Simulation
-for day in range(1, num_days +1): #loop on days
-    for stock in range(num_stocks): #loop on stocks
-        z = random.gauss(0,1)
-        last_price = all_prices[stock][-1]
-        new_price = last_price*math.exp(drift + volatility*z)
-        if random.random() < jump_prob:
-            jump_direction = random.choice([-1,1]) #rare jump happens
-            new_price = new_price*(1 + jump_size*jump_direction)  
-        
-        #List new prices
-        all_prices[stock].append(new_price)
-for i in range(num_stocks):
-    print(f"Stock{i+1} Prices: ")
-    print(all_prices[i])
 
 #Plotting
 for stock in range(num_stocks):
