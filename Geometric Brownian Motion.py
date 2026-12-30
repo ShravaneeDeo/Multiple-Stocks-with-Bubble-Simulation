@@ -57,6 +57,7 @@ plt.xlabel("Day")
 plt.ylabel("Price")
 plt.title("Simulated Stocks with Bubble")
 plt.legend()
+plt.savefig("geometric_brownian_motion.png", dpi=300, bbox_inches="tight")
 plt.show()
 print(bubble_flags)
 

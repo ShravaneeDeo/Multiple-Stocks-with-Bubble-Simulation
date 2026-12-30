@@ -53,6 +53,7 @@ plt.xlabel("Day")
 plt.ylabel("Position")
 plt.title("Random Walk(30 days)")
 plt.grid(True)
+plt.savefig("random_walk.png", dpi=300, bbox_inches="tight")
 plt.show() 
 
 
